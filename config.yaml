@@ -1,0 +1,7 @@
+model:
+  default: deepseek/deepseek-v4.1-flash-1214
+  provider: openrouter
+toolsets:
+  - hermes-cli
+agent:
+  max_turns: 120

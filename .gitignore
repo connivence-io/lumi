@@ -1,0 +1,20 @@
+# Credentials & secrets — NEVER commit
+auth.json
+.env
+.env.EXAMPLE
+# Runtime state
+state.db*
+gateway.pid
+gateway_state.json
+active_profile
+memories/
+sessions/
+logs/
+plans/
+workspace/
+home/
+cache/
+node_modules/
+checkpoints/
+backups/
+cron/*

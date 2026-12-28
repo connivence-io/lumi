@@ -1,0 +1,26 @@
+name: lumi-starter
+version: 0.1.0
+description: "Lumi — a Lumi workspace agent on the stock Hermes engine: Lumi pack skills, workspace tools, one SOUL."
+hermes_requires: ">=1.0.0"
+author: "Connivence"
+license: "MIT"
+env_requires:
+  - name: LUMI_CORE_URL
+    description: "Lumi core API root (read by the lumi plugin settings, e.g. https://your-lumi.example/rest/v1)"
+    required: false
+    default: ""
+  - name: LUMI_WORKSPACE
+    description: "Workspace slug of the Lumi workspace to attach to"
+    required: false
+    default: ""
+  - name: LUMI_TOKEN_FILE
+    description: "0600 file holding a Lumi agent token for that workspace"
+    required: false
+    default: ""
+distribution_owned:
+  - distribution.yaml
+  - SOUL.md
+  - config.yaml
+  - skills/
+  - README.md
+  - LICENSE
