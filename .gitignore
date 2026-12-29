@@ -18,3 +18,17 @@ node_modules/
 checkpoints/
 backups/
 cron/*
+.venv/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
+.vite/
+dist/
+coverage/
+plugins/lumi/desktop/plugin.js
+.env.*
+*.key
+*.pem
+*.log
+.DS_Store

@@ -1,0 +1,428 @@
+{
+  "contract": "lumi-agent-tools",
+  "version": 1,
+  "generated_by": "packages/lumi-tools/scripts/generate_contract.py",
+  "tools": [
+    {
+      "name": "workspace_info",
+      "description": "Start here. Returns the workspace (id, slug, name), the slugs of its objects, whether it has a 'Needs you' list for ask_human, whether it has a 'decisions' object for ask_decision, and the identity that writes made with these tools are recorded under.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "objects_list",
+      "description": "Lists the workspace's objects (typed tables of records) with their record counts and each object's property names and types. Pass `object` to get one object in detail: property labels, the options of a select and the target of a relation. Property names are the only keys the write tools accept.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Object slug, for example 'tasks'. See objects_list."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "records_search",
+      "description": "Finds records of one object, most recently updated first. `text` matches the title and the other text properties, ignoring case. `filters` maps a property name to the value it must have: a list matches any of its values, null matches an empty property. Each result is the record id and title, plus the properties named in `fields`. Long text is cut at 200 characters: use record_get for the full value. Archived records are left out unless `include_archived` is true.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Object slug, for example 'tasks'. See objects_list."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Words to look for."
+          },
+          "filters": {
+            "type": "object",
+            "description": "Property name to required value, for example {\"status\": \"todo\"}."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 30,
+            "description": "Property names to return."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return. Default 20."
+          },
+          "include_archived": {
+            "type": "boolean",
+            "description": "Also return archived records."
+          }
+        },
+        "required": [
+          "object"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "record_get",
+      "description": "Reads one record by id: its object, title, values and timestamps. Pass `fields` to get only some properties.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 30,
+            "description": "Property names to return."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "record_create",
+      "description": "Creates a record in an object. `values` maps property names to values, and must include the object's title property. An unknown property name or a value of the wrong type is refused and nothing is written. Returns the new record's id.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Object slug, for example 'tasks'. See objects_list."
+          },
+          "values": {
+            "type": "object",
+            "description": "Property name to value."
+          }
+        },
+        "required": [
+          "object",
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "record_update",
+      "description": "Changes some properties of a record. `values` is a patch: only the properties it names change, and every other stored value is kept. Set a property to null to clear it. If someone else saved the record in the meantime, the patch is applied on top of their version; pass `expected_updated_at` (from record_get) to be refused instead. Archived records are not edited.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          },
+          "values": {
+            "type": "object",
+            "description": "Property name to new value. Unnamed properties stay."
+          },
+          "expected_updated_at": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The updated_at you read. The write is refused if the record moved on."
+          }
+        },
+        "required": [
+          "id",
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "record_archive",
+      "description": "Archives a record: it leaves lists and search, is kept, and a human can restore it. There is no delete.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "doc_get",
+      "description": "Reads a doc by its slug or id: title, status and the markdown body.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Doc slug or record id."
+          }
+        },
+        "required": [
+          "doc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "doc_put",
+      "description": "Writes the markdown body of a doc. When `doc` names an existing doc (slug or id), its body is replaced, and its title or status when given. Otherwise a doc is created: `title` is required, and `doc`, if given, becomes its slug. The body is replaced whole, so read it with doc_get before editing part of it.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Slug or id of the doc to write."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 200000,
+            "description": "The whole body, in markdown."
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "task_create",
+      "description": "Creates a task. `title` is required. `status` and `body` (markdown) are optional. `values` sets any other task property by name.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "values": {
+            "type": "object",
+            "description": "Other task properties, name to value."
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "task_update",
+      "description": "Changes a task: any of `title`, `status`, `body`, or other properties in `values`. Only what is given changes.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "values": {
+            "type": "object",
+            "description": "Other task properties, name to new value."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ask_human",
+      "description": "Asks the human a question and leaves it in their 'Needs you' list. Use it when you are blocked on a decision or need an approval, instead of guessing. `question` is one line. `choices` lists the allowed answers; leave it out for a free answer. `detail` is context, in markdown. `about` is the id of the record the question concerns. Returns the item's id: read it later with record_get to see the answer.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "question",
+              "approval"
+            ],
+            "description": "'question' (default) or 'approval'."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "maxItems": 12
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ask_decision",
+      "description": "Asks the human to decide and leaves a first-class decision in their 'Needs you' list: the question, your recommendation, the allowed choices, an owner and an optional deadline. Use it instead of ask_human whenever you have a recommendation. `question` and `recommendation` are one line each; `choices` lists the allowed answers with the recommended one first. The human answers in the app; read the record later with record_get, where `answer` and `reason` carry the reply.",
+      "read_only": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "maxItems": 12
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Who must answer; defaults to the workspace owner."
+          },
+          "deadline": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ISO date, YYYY-MM-DD."
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          }
+        },
+        "required": [
+          "question",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "activity_recent",
+      "description": "Lists the latest changes in the workspace, newest first: when, who (actor kind and id), the action, the object and the record. Narrow it with `record_id` or `object`.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return. Default 20."
+          },
+          "record_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Record id (UUID)."
+          },
+          "object": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Object slug, for example 'tasks'. See objects_list."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

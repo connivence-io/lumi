@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [],
+    "paths": {
+      "@lumi/client": ["../../packages/lumi-client/src/index.ts"],
+      "@lumi/workspace-ui": ["../../packages/workspace-ui/src/index.ts"],
+      "@lumi/workspace-ui/host": ["../../packages/workspace-ui/src/host/contract.ts"],
+      "react": ["./node_modules/@types/react"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"]
+    }
+  },
+  "include": ["desktop-src", "../../packages/workspace-ui/src/host/aliases.d.ts"]
+}

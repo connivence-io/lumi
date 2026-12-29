@@ -1,0 +1,4 @@
+Lumi
+Copyright (c) 2026 Connivence
+
+Original contributions are distributed under the Apache License, Version 2.0 (see LICENSE), except where separately identified: the Lumi starter distribution (distribution.yaml, SOUL.md, config.yaml and the skills/ directory) and the workspace skill at plugins/lumi/skills/lumi-workspace are distributed under the MIT License (see LICENSE-MIT). The Python tools under plugins/lumi/vendor are a synchronized copy of packages/lumi-tools, minus its testing/ directory. Host software and third-party package payloads are not distributed here. See CHANGES.md for snapshot adaptations.

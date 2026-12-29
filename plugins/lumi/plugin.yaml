@@ -1,0 +1,46 @@
+# Modified for the standalone source preview; see CHANGES.md.
+name: lumi
+version: 0.1.0
+description: "Lumi workspace on the Hermes shell: objects, records and inline record cards."
+author: Lumi contributors
+license: Apache-2.0
+requires_hermes: ">=0.23.1"
+provides_tools:
+  - workspace_info
+  - objects_list
+  - records_search
+  - record_get
+  - record_create
+  - record_update
+  - record_archive
+  - doc_get
+  - doc_put
+  - task_create
+  - task_update
+  - ask_human
+  - ask_decision
+  - activity_recent
+# The settings of the original interface specification section 11, stored under plugins.entries.lumi.settings.<NAME>.
+# None is marked required: the plugin loads unconfigured and says what is missing (docs/backend.md).
+config_schema:
+  LUMI_CORE_URL:
+    type: str
+    label: "Core URL"
+    description: "API root of the Lumi core, for example http://127.0.0.1:3002 or https://lumi.example.org/rest/v1"
+  LUMI_WORKSPACE:
+    type: str
+    label: "Workspace"
+    description: "Slug or id of the workspace"
+  LUMI_TOKEN_FILE:
+    type: str
+    label: "Token file"
+    description: "Absolute path of a file holding one member's token. Read at each use, so a renewed token needs no restart. Leave empty when the token is set below."
+  LUMI_TOKEN:
+    type: secret
+    env: LUMI_TOKEN
+    label: "Token"
+    description: "One member's token, kept in the profile's .env. Leave empty when a token file is set."
+  LUMI_AGENT_ID:
+    type: str
+    label: "Agent id"
+    description: "The id this instance's agents ask under. ask_human needs it."

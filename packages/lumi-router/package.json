@@ -1,0 +1,12 @@
+{
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "Apache-2.0",
+  "name": "@lumi/routing-preview",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/offline.test.mjs"
+  },
+  "type": "module"
+}

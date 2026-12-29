@@ -1,0 +1,25 @@
+{
+  "config_keys": [
+    "agent.max_turns",
+    "model.default",
+    "model.provider"
+  ],
+  "files": [
+    {
+      "from": "packages/lumi-router/src/classifier.ts",
+      "to": "router/src/classifier.ts"
+    },
+    {
+      "from": "packages/lumi-router/src/types.ts",
+      "to": "router/src/types.ts"
+    }
+  ],
+  "format": 1,
+  "skills": [
+    {
+      "license": "MIT",
+      "path": "plugins/lumi/skills/lumi-workspace",
+      "slug": "lumi-workspace"
+    }
+  ]
+}

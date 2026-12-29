@@ -1,0 +1,49 @@
+# Standalone preview changes
+
+This snapshot contains selected sources, not the historical application tree. Changes include demo identities and fixtures, display-only actor classification using a sample namespace, documentation references, the package test scope, local-only tool fixtures, a reduced routing interface, and proposed licensing metadata. The offline fixture does not start a real server stack. Original third-party terms are not overridden by this document. Generated plugin output must be rebuilt. Files adapted from the source tree:
+
+- `CONTRIBUTING.md`
+- `LICENSE`
+- `contracts/core-api.md`
+- `packages/lumi-client/package.json`
+- `packages/lumi-client/src/actor.test.ts`
+- `packages/lumi-client/src/actor.ts`
+- `packages/lumi-client/src/client.test.ts`
+- `packages/lumi-client/src/client.ts`
+- `packages/lumi-client/src/keys.test.ts`
+- `packages/lumi-client/src/postgrest.test.ts`
+- `packages/lumi-client/src/query.test.ts`
+- `packages/lumi-client/src/request-item.test.ts`
+- `packages/lumi-client/src/types.ts`
+- `packages/lumi-router/src/classifier.ts`
+- `packages/lumi-router/src/types.ts`
+- `packages/lumi-tools/src/lumi_tools/testing/__init__.py`
+- `packages/lumi-tools/src/lumi_tools/tools.py`
+- `packages/lumi-tools/tests/conftest.py`
+- `packages/lumi-tools/tests/test_ask_decision.py`
+- `packages/lumi-tools/tests/test_ask_human.py`
+- `packages/lumi-tools/tests/test_write_tools.py`
+- `packages/workspace-ui/package.json`
+- `packages/workspace-ui/scripts/import-rule.mjs`
+- `packages/workspace-ui/src/backend.ts`
+- `packages/workspace-ui/src/host/aliases.d.ts`
+- `packages/workspace-ui/src/host/contract.ts`
+- `packages/workspace-ui/src/index.ts`
+- `packages/workspace-ui/src/views/needs-you.tsx`
+- `packages/workspace-ui/src/views/request-card.tsx`
+- `packages/workspace-ui/test/pure.test.ts`
+- `packages/workspace-ui/tsconfig.json`
+- `plugins/lumi/dashboard/lumi_plugin/card.py`
+- `plugins/lumi/dashboard/lumi_plugin/events.py`
+- `plugins/lumi/dashboard/lumi_plugin/settings.py`
+- `plugins/lumi/dashboard/plugin_api.py`
+- `plugins/lumi/desktop-src/host/resume.ts`
+- `plugins/lumi/desktop-src/host/transport.ts`
+- `plugins/lumi/plugin.yaml`
+- `plugins/lumi/scripts/bundle.mjs`
+- `plugins/lumi/tests/test_core_route.py`
+- `plugins/lumi/tests/test_health.py`
+- `plugins/lumi/tests/test_skill.py`
+- `plugins/lumi/vendor/lumi_tools/tools.py`
+- `docs/v0/SPEC.md` (four public interface strings only)
+- `plugins/lumi/tests/test_core_route.py` (expect the decisions object already included in the test fixture)
