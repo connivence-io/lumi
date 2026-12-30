@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { useObjects, useRecordDetail, useWorkspace } from '../data'
 import type { LumiTarget, OnNavigate, OnOpenRecord } from '../types'
+import { Missions } from './missions'
 import { Home } from './home'
 import { NeedsYouView } from './needs-you'
 import { NewRecord } from './new-record'
@@ -48,6 +49,7 @@ function useCrumbs(target: LumiTarget): Crumb[] {
 
       return [root, { label: object?.name ?? target.object, target: { view: 'records', object: target.object } }, { label: 'New record' }]
     }
+    case 'missions': return [root, { label: 'Missions' }]
     case 'needs-you':
       return [root, { label: 'Needs you' }]
     default: {
@@ -93,6 +95,7 @@ function Body({
           onCancel={() => onNavigate({ view: 'records', object: target.object })}
         />
       )
+    case 'missions': return <Missions onOpenRecord={onOpenRecord} />
     case 'needs-you':
       return <NeedsYouView onOpenRecord={onOpenRecord} />
     default: {

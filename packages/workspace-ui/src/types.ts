@@ -25,6 +25,7 @@ export type LumiTarget =
   | { view: 'records'; object: string; query?: TableQuery }
   | { view: 'record'; id: string }
   | { view: 'new-record'; object: string }
+  | { view: 'missions' }
   | { view: 'needs-you' }
 
 export type OnNavigate = (target: LumiTarget) => void
@@ -93,6 +94,7 @@ export function parseTarget(value: unknown): LumiTarget {
       return isText(value.id) ? { view: 'record', id: value.id } : HOME
     case 'new-record':
       return isText(value.object) ? { view: 'new-record', object: value.object } : HOME
+    case 'missions': return { view: 'missions' }
     case 'needs-you':
       return { view: 'needs-you' }
     default:

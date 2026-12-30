@@ -45,6 +45,9 @@ export function Home({ onNavigate }: { onNavigate: OnNavigate }) {
 
   return (
     <div className="lumi-home">
+      <RowButton className="lumi-row" onClick={() => onNavigate({ view: 'missions' })}>
+        <span className="lumi-row-title">Missions</span><span className="lumi-muted">Progress &amp; evidence →</span>
+      </RowButton>
       <NeedsYouRow onOpen={() => onNavigate({ view: 'needs-you' })} />
       {objects.data.length === 0 ? (
         <Empty title="No objects yet" description="This workspace holds no object." />
