@@ -17,6 +17,16 @@ lumi-starter chat             # or: hermes -p lumi-starter chat
 
 The installer copies the distribution files and creates the `lumi-starter` alias. Your memories, sessions, `.env` and API keys stay yours and are never overwritten by `hermes profile update lumi-starter`. The optional `lumi` plugin adds workspace tools; it is configured with `LUMI_CORE_URL`, `LUMI_WORKSPACE` and `LUMI_TOKEN_FILE`. See `docs/ARCHITECTURE.md` for the three-layer design.
 
+### Optional: install the `lumi` plugin
+
+The plugin ships in this repository under `plugins/lumi`. The Hermes plugin installer does not yet accept a remote URL with a subdirectory, so install it from a local clone:
+
+```sh
+git clone https://github.com/connivence-io/lumi.git
+cd lumi
+hermes plugins install "file://$PWD#plugins/lumi" --enable --yes-deps
+```
+
 ## Workspace developer preview
 
 This repository also ships `lumi-starter`, a Hermes profile distribution (`distribution.yaml`, `SOUL.md`, `config.yaml`, `skills/`): install it with `hermes profile install github.com/connivence-io/lumi --alias`. The source packages and the `lumi` plugin live below under `packages/` and `plugins/`.
